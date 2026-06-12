@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exzellent Verhandeln (Teil 1) – Kurszusammenfassung</title>
+<meta name="description" content="Detaillierte Kurszusammenfassung von „Exzellent Verhandeln mit Wilfried Franz – Teil 1“ (FBG eG): die 12 Grundsätze für gut vorbereitete, faire und erfolgreiche Verhandlungen.">
+
+<!-- Schriften: Playfair Display (Serif, Überschriften) + Inter (Sans, Text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================================================================
+     DECK DESIGN – zentrale Stil-Variablen
+     =================================================================== */
+  :root {
+    --farbe-hintergrund: #F2ECE4;
+    --farbe-karte:       #FFFFFF;
+    --farbe-dunkel:      #26201B;
+    --farbe-akzent:      #A07D52;
+    --farbe-text:        #26201B;
+    --farbe-text-grau:   #6B6259;
+
+    --schrift-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --schrift-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --radius:       18px;
+    --schatten:     0 10px 30px rgba(38, 32, 27, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    font-family: var(--schrift-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 40px;
+  }
+
+  .seite { max-width: 1100px; margin: 0 auto; }
+
+  /* ---------- Kleines Label oben ---------- */
+  .label {
+    font-family: var(--schrift-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--farbe-text-grau);
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Überschrift mit senkrechtem braunem Balken ---------- */
+  .ueberschrift {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .ueberschrift::before {
+    content: "";
+    width: 6px;
+    align-self: stretch;
+    min-height: 56px;
+    background: var(--farbe-akzent);
+    border-radius: 3px;
+  }
+  .ueberschrift h1 {
+    font-family: var(--schrift-serif);
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1.06;
+    color: var(--farbe-dunkel);
+  }
+
+  .meta {
+    color: var(--farbe-text-grau);
+    font-size: 15px;
+    margin-bottom: 40px;
+    padding-left: 30px;
+  }
+  .meta strong { color: var(--farbe-dunkel); }
+
+  /* ---------- Video-Einbettung (16:9) ---------- */
+  .video-rahmen {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--schatten);
+    margin-bottom: 48px;
+    background: var(--farbe-dunkel);
+  }
+  .video-rahmen iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  /* ---------- Abschnitts-Überschriften (Serif) ---------- */
+  .abschnitt { margin-top: 56px; }
+  .abschnitt-titel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--farbe-dunkel);
+    margin-bottom: 22px;
+  }
+  .abschnitt-titel::before {
+    content: "";
+    width: 5px;
+    height: 30px;
+    background: var(--farbe-akzent);
+    border-radius: 3px;
+  }
+
+  .fliesstext {
+    color: var(--farbe-text);
+    font-size: 17px;
+    max-width: 780px;
+    margin-bottom: 18px;
+  }
+  .fliesstext.grau { color: var(--farbe-text-grau); }
+
+  /* ---------- Referenten-/Infokarte ---------- */
+  .infokarte {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 32px;
+    margin-bottom: 16px;
+    max-width: 860px;
+  }
+  .infokarte .quelle {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--farbe-akzent);
+    margin-bottom: 10px;
+  }
+  .infokarte h3 { font-family: var(--schrift-serif); font-size: 26px; color: var(--farbe-dunkel); margin-bottom: 10px; }
+  .infokarte p { color: var(--farbe-text-grau); font-size: 16px; }
+
+  /* ---------- Karten-Raster ---------- */
+  .karten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 26px;
+    margin-top: 8px;
+  }
+
+  .karte {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 30px;
+  }
+  .karte.dunkel { background: var(--farbe-dunkel); color: #F2ECE4; }
+  .karte.dunkel .karte-text { color: #C9C0B5; }
+  .karte.dunkel h3 { color: #FFFFFF; }
+
+  .nummer {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--farbe-akzent);
+    color: #FFFFFF;
+    font-family: var(--schrift-serif);
+    font-size: 22px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .karte h3 {
+    font-size: 20px; font-weight: 700;
+    color: var(--farbe-dunkel);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .karte-text { color: var(--farbe-text-grau); font-size: 15.5px; }
+
+  /* ---------- Hervorhebungs-Box ---------- */
+  .box {
+    background: var(--farbe-karte);
+    border-left: 5px solid var(--farbe-akzent);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 26px 32px;
+    margin-top: 24px;
+    max-width: 860px;
+  }
+  .box h4 { font-family: var(--schrift-serif); font-size: 21px; color: var(--farbe-dunkel); margin-bottom: 10px; }
+  .box p { color: var(--farbe-text-grau); font-size: 16px; }
+  .box p + p { margin-top: 10px; }
+  .box strong { color: var(--farbe-dunkel); }
+
+  /* ---------- Ausblick-Karten ---------- */
+  .ausblick { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+  @media (max-width: 640px) { .ausblick { grid-template-columns: 1fr; } }
+
+  /* ---------- Schluss-Zitat ---------- */
+  .zitat {
+    font-family: var(--schrift-serif);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--farbe-akzent);
+    text-align: center;
+    margin-top: 72px;
+    max-width: 820px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.4;
+  }
+
+  .fusszeile {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(38, 32, 27, 0.12);
+    color: var(--farbe-text-grau);
+    font-size: 14px;
+    text-align: center;
+  }
+  .fusszeile a { color: var(--farbe-akzent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    body { padding: 40px 22px; }
+    .ueberschrift h1 { font-size: 34px; }
+    .abschnitt-titel { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+  <div class="seite">
+
+    <!-- Kleines Label oben -->
+    <div class="label">Kurs · Verhandeln · Teil 1 von 3</div>
+
+    <!-- Überschrift mit braunem Balken -->
+    <div class="ueberschrift">
+      <h1>Exzellent verhandeln</h1>
+    </div>
+    <p class="meta">
+      Mit <strong>Wilfried Franz</strong>, Unternehmer aus Berlin &nbsp;·&nbsp; Quelle: <strong>FBG eG</strong>
+      &nbsp;·&nbsp; Teil 1 &nbsp;·&nbsp; ca. 12,5 Min. &nbsp;·&nbsp; Zusammenfassung für den Kurs
+    </p>
+
+    <!-- Eingebettetes YouTube-Video -->
+    <div class="video-rahmen">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/zmw4x3kfyoY"
+        title="Exzellent Verhandeln mit Wilfried Franz – Teil 1 (FBG eG)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- ===================== EINLEITUNG ===================== -->
+    <div class="abschnitt">
+      <h2 class="abschnitt-titel">Worum geht es?</h2>
+      <p class="fliesstext">
+        Das Ziel der dreiteiligen Reihe ist klar formuliert: Du sollst <strong>der am besten vorbereitete
+        Verhandlungspartner am Tisch</strong> werden. Gut vorbereitete Verhandlungen zählen zu den
+        wichtigsten Erfolgsfaktoren jedes Unternehmers. Wichtig: Diese Fähigkeit lässt sich <em>nicht
+        herbeigoogeln</em> – sie entsteht durch Übung und Praxis. Tipp des Referenten: viel mitschreiben,
+        denn man merkt sich normalerweise nur zwei bis drei Punkte.
+      </p>
+
+      <div class="infokarte">
+        <div class="quelle">Der Referent</div>
+        <h3>Wilfried Franz</h3>
+        <p>Gründer und langjähriger Vorstandsvorsitzender der <strong>spielemax AG</strong> – mit 24 Jahren
+        bei null gestartet, 2008 mit 45 Filialen, über 800 Mitarbeitern und mehr als 100 Mio. € Jahresumsatz
+        an einen ausländischen strategischen Investor verkauft. Seither im Bereich Social Entrepreneurship
+        aktiv. In über 40 Unternehmerjahren führte er mehr als <strong>1.000 Verhandlungen</strong> – als
+        Einkäufer und Verkäufer, als Mieter und Vermieter. Diese Reihe versteht er als eine Art
+        <em>Vermächtnis an seine fünf Kinder</em>.</p>
+      </div>
+
+      <div class="box">
+        <h4>Eine Verhandlung ist kein Gespräch</h4>
+        <p>Eine Verhandlung ist <strong>kein bloßer Gedankenaustausch</strong>, sondern ein Wettstreit –
+        teilweise sogar ein Kampf. Es geht fast immer darum, eigene Ziele gegen Einwände und Vorbehalte
+        anderer durchzusetzen. Eine einzige schlecht geführte Verhandlung kann die Anstrengung vieler Monate
+        zunichtemachen. Umgekehrt wächst man mit jeder erfolgreichen Verhandlung zur Führungspersönlichkeit,
+        die immer bedeutendere „Kämpfe“ gewinnt.</p>
+      </div>
+    </div>
+
+    <!-- ===================== DIE 12 GRUNDSÄTZE ===================== -->
+    <div class="abschnitt">
+      <h2 class="abschnitt-titel">Die 12 Grundsätze des Verhandelns</h2>
+      <p class="fliesstext grau">
+        Das Fundament aller Verhandlungserfolge – Grundsätze, die für Wilfried Franz teils zur „normativen
+        Kraft“ geworden sind. Auffällig: Es geht weniger um Tricks als um <strong>Charakter, Fairness und
+        Vertrauen</strong>.
+      </p>
+      <div class="karten">
+        <div class="karte">
+          <div class="nummer">1</div>
+          <h3>Bewahre dir ein gutes Gewissen</h3>
+          <p class="karte-text">Geld und Selbstverwirklichung machen nicht glücklich. „Ein reines Gewissen ist ein sanftes Ruhekissen.“ Lies über unfaire Methoden – wende sie aber nicht an, sondern erkenne sie nur. Dazu die Willensentscheidung: dankbar und zufrieden sein.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">2</div>
+          <h3>Bleibe bei der Wahrheit</h3>
+          <p class="karte-text">Gehe einen geraden Weg. Erfahrene Partner erkennen an Körpersprache und Augen, wenn jemand lügt oder blufft. Wer (z. B. das Finanzamt) betrügt, schläft schlecht – und riskiert Nachzahlungen plus Strafe.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">3</div>
+          <h3>Sei vertrauenswürdig</h3>
+          <p class="karte-text">Was du zusagst, hältst du unter allen Umständen ein. Vertrauen ist ein kostbares Gut und die Basis für mittel- und langfristige Partnerschaften und Kooperationen.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">4</div>
+          <h3>Entwickle eine positive Ausstrahlung</h3>
+          <p class="karte-text">Aus Ehrlichkeit und Vertrauenswürdigkeit in Verbindung mit Dankbarkeit und Zufriedenheit entsteht – ganz von selbst – eine positive Ausstrahlung. Sie macht es leicht, Sympathie und Vertrauen aufzubauen.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">5</div>
+          <h3>Verhandle nicht ultimativ</h3>
+          <p class="karte-text">Ultimaten haben oft erpresserischen Charakter und nutzen Macht zulasten der Schwächeren aus. Sie schaffen Verlierer – und irgendwann kommt die „Retourkutsche“.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">6</div>
+          <h3>Verhandle partnerorientiert</h3>
+          <p class="karte-text">Strebe Win-win an. Beide sollen am Ende zufrieden sein. Achte darauf, dass dein Partner sein Gesicht wahrt und den Spaß am Geschäft behält – denn wer nichts verdient, hat keinen Spaß.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">7</div>
+          <h3>Kämpfe nicht ums letzte halbe Prozent</h3>
+          <p class="karte-text">Eine gute, langfristige Geschäftsbeziehung ist mehr wert als ein halbes Prozent Rabatt. Sie zahlt sich aus: bevorzugte Belieferung bei Engpässen, Retouren oder „Abschriftenhilfe“ des Lieferanten.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">8</div>
+          <h3>Konzentriere dich auf deine Stärken</h3>
+          <p class="karte-text">Nicht auf deine Schwächen – und verschwende keine Zeit damit, über die Stärken des Partners zu grübeln. Du hast ohnehin zu wenige Informationen, um sie richtig einzuschätzen.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">9</div>
+          <h3>Lass dich zeitlich nicht unter Druck setzen</h3>
+          <p class="karte-text">Schlafe immer mindestens eine Nacht über wichtige Entscheidungen und reflektiere sie mit Menschen deines Vertrauens – etwa mit jemandem mit hoher emotionaler Intelligenz, der die richtigen Fragen stellt.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">10</div>
+          <h3>Höre auf deine innere Stimme</h3>
+          <p class="karte-text">Frage dich, ob du mit der Entscheidung gut schlafen könntest. Innerer Friede heißt Ja; Unruhe oder Störgefühle heißen Nein oder „Warte“. Wer gläubig ist, fragt Gott, was aus seiner Sicht richtig ist.</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">11</div>
+          <h3>Wer fragt, der führt</h3>
+          <p class="karte-text">Bereite gute, zielführende Fragen vor – je mehr du redest, desto weniger erfährst du. Eine starke (pro Runde nur einmal gestellte) Frage: „Was würden Sie jetzt sagen oder tun, wenn Sie auf meinem Stuhl säßen?“</p>
+        </div>
+        <div class="karte">
+          <div class="nummer">12</div>
+          <h3>Bleibe deinem Partner treu</h3>
+          <p class="karte-text">Zu unfairen Praktiken zählen scheinbar zufällige sexuelle Bekanntschaften. Lehne sie konsequent ab – nächtliche „Tête-à-têtes“ werden benutzt, um dich später unter Druck zu setzen und zu Zugeständnissen zu zwingen.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== KERNGEDANKE ===================== -->
+    <div class="abschnitt">
+      <h2 class="abschnitt-titel">Der rote Faden</h2>
+      <p class="fliesstext">
+        Auffällig an allen zwölf Grundsätzen: Erfolgreiches Verhandeln beruht bei Wilfried Franz nicht auf
+        Tricks oder Härte, sondern auf <strong>Integrität, Fairness und langfristigem Beziehungsdenken</strong>.
+        Wahrhaftigkeit, ein gutes Gewissen, Zufriedenheit und Treue sind keine „weichen“ Nebensächlichkeiten,
+        sondern das tragende Fundament, auf dem dauerhafter geschäftlicher Erfolg aufbaut.
+      </p>
+    </div>
+
+    <!-- ===================== AUSBLICK ===================== -->
+    <div class="abschnitt">
+      <h2 class="abschnitt-titel">Ausblick: So geht die Reihe weiter</h2>
+      <div class="ausblick">
+        <div class="karte dunkel">
+          <div class="nummer">2</div>
+          <h3>Teil 2 – Taktik & Vorbereitung</h3>
+          <p class="karte-text">Sieben taktische Überlegungen für Verhandlungen sowie das Herzstück: wie du eine Verhandlung anhand von <strong>15 Fragestellungen</strong> gründlich vorbereitest.</p>
+        </div>
+        <div class="karte dunkel">
+          <div class="nummer">3</div>
+          <h3>Teil 3 – Handout & Coaching</h3>
+          <p class="karte-text">Hinweis auf ein Handout mit der kompletten Verhandlungsvorbereitung für einen <strong>Gewerbemietvertrag (100+ Seiten)</strong> sowie auf Coaching-Sessions per Zoom mit erfahrenen Unternehmern.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schluss-Zitat -->
+    <p class="zitat">„Wer fragt, der führt – denn je mehr du redest, desto weniger erfährst du.“</p>
+
+    <div class="fusszeile">
+      Zusammenfassung erstellt für interne Kurszwecke · Inhaltliche Quelle:
+      <a href="https://youtu.be/zmw4x3kfyoY">„Exzellent Verhandeln mit Wilfried Franz – Teil 1“ – FBG eG</a><br>
+      Aufbereitet für Impact4Entrepreneurship gGmbH
+    </div>
+
+  </div>
+</body>
+</html>
